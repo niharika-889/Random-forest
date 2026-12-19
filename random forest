@@ -1,0 +1,27 @@
+from sklearn.datasets import make_classification
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, classification_report
+from sklearn.model_selection import train_test_split
+
+# 1. Create sample dataset (replace this later with your own CSV data)
+# Example: 1000 rows, 10 features, 2 target classes (e.g., 0 = Poor, 1 = Rich)
+X, y = make_classification(
+    n_samples=1000, n_features=10, n_classes=2, random_state=42
+)
+
+# 2. Split data into training (80%) and testing (20%) sets
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# 3. Initialize and train the Random Forest model
+rf_model = RandomForestClassifier(n_estimators=100, random_state=42)
+rf_model.fit(X_train, y_train)
+
+# 4. Make predictions and evaluate
+y_pred = rf_model.predict(X_test)
+accuracy = accuracy_score(y_test, y_pred)
+
+print(f"Random Forest Accuracy: {accuracy * 100:.2f}%")
+print("\nClassification Report:")
+print(classification_report(y_test, y_pred))
